@@ -50,11 +50,14 @@ h1,h2,h3,p,figure,blockquote{ margin:0; }
 button{ font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
 
 /* the artboard is 1440 wide and centred on larger screens */
-.hero,.elig,.trust,.services,.stats,.testi,.footer{
+.hero,.elig,.trust,.services,.stats,.footer{
   position:relative;
   width:100%;
   overflow:hidden;
 }
+/* the globe disc and the Big Ben watermark deliberately spill over the footer,
+   exactly as they do in the artboard, so this section is not clipped */
+.testi{ position:relative; width:100%; z-index:2; }
 .hero > *,.elig > *,.trust > *,.services > *,.stats > *,.testi > *,.footer > *{
   --frame:calc(1440 * var(--u));
 }
@@ -103,8 +106,8 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
 .hero{
   height:calc(932 * var(--u));
   color:#fff;
-  background:url("../img/bg-hero.webp") top center no-repeat, var(--navy-ink);
-  background-size:100% 100%, auto;
+  background:url("../img/bg-hero.webp") top center no-repeat #10101B;
+  background-size:calc(1440 * var(--u)) 100%;
 }
 
 /* --- nav: 1440 × 68 at y18, logo 136×44 at (100,27), links at (430,50) --- */
@@ -320,8 +323,8 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
 .trust{
   height:calc(694 * var(--u));
   color:#fff;
-  background:url("../img/bg-trust.webp") top center no-repeat, var(--navy);
-  background-size:100% 100%, auto;
+  background:url("../img/bg-trust.webp") top center no-repeat #20235A;
+  background-size:calc(1440 * var(--u)) 100%;
 }
 .trust__inner{ position:absolute; inset:0; }
 
@@ -460,7 +463,7 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
   background:
     url("../img/stats-gradient.webp") no-repeat;
   background-size:calc(1975 * var(--u)) calc(820 * var(--u));
-  background-position:calc(-.85 * var(--u)) calc(-92 * var(--u));
+  background-position:calc(50% - 720 * var(--u) - .85 * var(--u)) calc(-92 * var(--u));
   background-color:var(--navy);
 }
 .stats__row{
@@ -489,9 +492,19 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
    ========================================================================== */
 .testi{ height:calc(827 * var(--u)); background:var(--cream); }
 
+/* watermarks are clipped to the 1440 artboard frame, not to the viewport */
+.testi__wm{
+  position:absolute;
+  left:calc(50% - 720 * var(--u));
+  top:0;
+  width:calc(1440 * var(--u));
+  height:calc(880 * var(--u));
+  overflow:hidden;
+}
+
 .testi__dots{
   position:absolute;
-  left:calc(50% - 720 * var(--u) + 40 * var(--u));
+  left:calc(40 * var(--u));
   top:calc(89 * var(--u));
   width:calc(1263 * var(--u));
   height:calc(654 * var(--u));
@@ -499,7 +512,7 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
 }
 .testi__bigben{
   position:absolute;
-  left:calc(50% - 720 * var(--u) - 94 * var(--u));
+  left:calc(-94 * var(--u));
   top:calc(234 * var(--u));
   width:calc(453 * var(--u));
   height:calc(642 * var(--u));
@@ -517,7 +530,7 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
 }
 .testi__flag{
   position:absolute;
-  left:calc(50% - 720 * var(--u) + 971 * var(--u));
+  left:calc(971 * var(--u));
   top:calc(585 * var(--u));
   width:calc(470 * var(--u));
   height:calc(239 * var(--u));
@@ -622,6 +635,7 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
 
 .globe{
   position:absolute;
+  z-index:5;
   left:calc(50% - 720 * var(--u) + 580 * var(--u));
   top:calc(645 * var(--u));
   width:calc(280 * var(--u));
@@ -644,8 +658,8 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
 .footer{
   height:calc(598 * var(--u));
   color:#fff;
-  background:url("../img/bg-footer.webp") top center no-repeat, var(--navy);
-  background-size:100% 100%, auto;
+  background:url("../img/bg-footer.webp") top center no-repeat var(--navy);
+  background-size:calc(1440 * var(--u)) 100%;
 }
 
 .footer__cols{ position:absolute; inset:0; }
@@ -736,9 +750,9 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
 
 .social{
   position:absolute;
-  left:calc(50% - 720 * var(--u) - 49 * var(--u));
+  left:calc(50% - 720 * var(--u));
   top:calc(530 * var(--u));
-  width:calc(1515 * var(--u));
+  width:calc(1440 * var(--u));
   display:flex;
   align-items:center;
 }
@@ -867,6 +881,7 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
   .stat__l{ font-size:18px; line-height:1.3; }
 
   .testi{ padding:52px 20px 0; text-align:center; }
+  .testi__wm{ position:absolute; left:0; top:0; width:100%; height:100%; overflow:hidden; }
   .testi__dots{ display:none; }
   .testi__bigben{ position:absolute; left:-30px; bottom:60px; width:200px; height:284px; opacity:.09; transform:scaleX(-1); }
   .testi__bigben img{ position:absolute; left:-120px; top:-95px; width:474px; height:512px; }
