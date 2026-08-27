@@ -97,8 +97,9 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
 }
 .btn img{ width:calc(12 * var(--u)); height:auto; }
 .btn:hover{ transform:translateY(calc(-2 * var(--u))); }
-.btn--light{ background:#fff; color:var(--navy); box-shadow:0 0 calc(30 * var(--u)) rgba(255,255,255,.30), 0 calc(9 * var(--u)) calc(18 * var(--u)) rgba(0,0,0,.35); }
-.btn--red{ background:var(--red); color:#fff; box-shadow:0 calc(10 * var(--u)) calc(40 * var(--u)) rgba(198,31,46,.35); }
+.btn--light{ background:#fff; color:var(--navy); box-shadow:0 0 calc(19.5 * var(--u)) rgba(255,255,255,.61), 0 0 calc(15 * var(--u)) rgba(0,0,0,.19); }
+.btn--red{ background:var(--red); color:#fff; }
+.trust .btn--red{ box-shadow:0 0 calc(40 * var(--u)) rgba(198,31,46,.3); }
 
 /* ==========================================================================
    HERO   artboard 0 → 932
@@ -213,7 +214,7 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
   height:calc(88.6 * var(--u));
   border-radius:calc(16 * var(--u));
   background:rgba(255,255,255,.10);
-  box-shadow:0 calc(4 * var(--u)) calc(30 * var(--u)) rgba(0,0,0,.25);
+  box-shadow:0 calc(25 * var(--u)) calc(58.7 * var(--u)) calc(-12 * var(--u)) rgba(0,0,0,.25);
   font-family:var(--sans);
 }
 .fcard--a{ left:calc(50% - 720 * var(--u) + 213 * var(--u));  top:calc(485 * var(--u)); }
@@ -398,10 +399,9 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
   height:calc(209 * var(--u));
   border-radius:calc(25 * var(--u));
   background:#fff;
-  box-shadow:0 calc(4 * var(--u)) calc(18 * var(--u)) rgba(32,34,87,.05);
   transition:transform .2s ease, box-shadow .2s ease;
 }
-.card:hover{ transform:translateY(calc(-4 * var(--u))); box-shadow:0 calc(12 * var(--u)) calc(30 * var(--u)) rgba(32,34,87,.12); }
+.card:hover{ transform:translateY(calc(-4 * var(--u))); box-shadow:0 calc(10 * var(--u)) calc(26 * var(--u)) rgba(32,34,87,.10); }
 .card--outline{ border:calc(.84 * var(--u)) solid #DEDEDE; }
 
 .card:nth-of-type(1){ left:calc(50% - 720 * var(--u) + 138 * var(--u)); top:calc(208 * var(--u)); }
@@ -570,7 +570,6 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
   height:calc(395.45 * var(--u));
   border-radius:calc(15 * var(--u));
   background:#fff;
-  box-shadow:0 calc(6 * var(--u)) calc(24 * var(--u)) rgba(32,34,87,.06);
   overflow:hidden;
 }
 .slider__track{ display:flex; height:100%; transition:transform .45s cubic-bezier(.4,0,.2,1); }
