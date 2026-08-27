@@ -536,6 +536,7 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
   height:calc(239 * var(--u));
   overflow:hidden;
   transform:scaleX(-1);
+  mix-blend-mode:overlay;   /* the flag layer blends as Overlay in the artboard */
 }
 .testi__flag img{
   position:absolute;
@@ -884,7 +885,7 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
   .testi__dots{ display:none; }
   .testi__bigben{ position:absolute; left:-30px; bottom:60px; width:200px; height:284px; opacity:.09; transform:scaleX(-1); }
   .testi__bigben img{ position:absolute; left:-120px; top:-95px; width:474px; height:512px; }
-  .testi__flag{ position:absolute; right:-24px; bottom:110px; left:auto; width:230px; height:117px; overflow:hidden; transform:scaleX(-1); }
+  .testi__flag{ position:absolute; right:-24px; bottom:110px; left:auto; width:230px; height:117px; overflow:hidden; transform:scaleX(-1); mix-blend-mode:overlay; }
   .testi__flag img{ position:absolute; left:0; top:-42px; width:357px; height:238px; }
   .slider{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:10px; margin-top:34px; }
   .slider__nav{ width:20px; height:28px; }
