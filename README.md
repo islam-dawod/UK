@@ -1,51 +1,72 @@
-# British V — UK Immigration Landing Page
+# British V — UK Visa Application Support Services
 
-A 1:1 implementation of the Figma artboard **"Option 2"** (1440 × 4504) for
-**British V**, a UK immigration advisory brand.
+Marketing site for **British V**, an independent UK visa application support service.
 
 Static site — plain HTML, CSS and vanilla JavaScript. No build step, no framework.
 
-## Fidelity
+## What this build is
 
-Every value in the stylesheet was read out of the Figma file rather than estimated:
+The site was originally a 1:1 rebuild of a Figma artboard. It has since been reworked
+to the **Website Redesign & Conversion Specification** (August 2026), which repositions
+the brand from "UK immigration" to *UK visa application support*, removes unsubstantiated
+claims, and adds the compliance guardrails the specification calls for.
 
-| | |
+### Positioning changes
+
+| Removed | Reason |
 |---|---|
-| Type | Times New Roman (with [Tinos](https://fonts.google.com/specimen/Tinos) as a metric-compatible web fallback); the four floating hero cards use **Inter**, as in the design |
-| Type scale | H1 52/700 · H2 32/400 · lead 20/400 · card title 20/700 · body 18/400 · CTA 18/400 · "Apply Now" 16/700 · stats 54/700 |
-| Navy | `#202257` · hero `#100F14` · red `#C61F2E` · cream `#FAF8F5` · body `#2B2B2B` · leads `#333333` · step rings `#C09428` |
-| Geometry | Section bands at y 0 / 932 / 1506 / 2200 / 2938 / 3079 / 3906, cards 365 × 209 r25, buttons 261 × 56 r16, testimonial card 490 × 395 r15 — all exact |
-| Line breaks | The artboard's own line breaks are reproduced, so every paragraph wraps exactly as designed |
+| "Your Trusted Partner for UK Immigration" hero, Queen image, crest-style logo | Royal / official visual cues that could imply government endorsement |
+| 94% Success Prediction · 90% Success Rate · 15,000+ Approved Cases · 10K Customer · 10 Years of Experience | Unverified measurable claims |
+| "Built on Legal Expertise and Trust" | "Legal expertise" claim without a confirmed regulatory basis |
+| Fabricated testimonial and stock portrait | Testimonials must be genuine and authorised |
+| Payment-security / PCI DSS badges | Only displayable if they describe the real payment setup |
+| "Privacy Police", "Refund police", "Moving to britishv", `iuenicvundcvoieeccvedwv` | Malformed and placeholder footer text |
 
-### Layout model
+### Page structure
 
-`--u` is one design pixel: `min(1px, 100cqw / 1440)`. At ≥1440 px it is 1 px and the
-page is pixel-identical to the artboard; below that the whole composition scales down
-proportionally. Under 1024 px it switches to a hand-written responsive flow
-(hamburger nav, stacked steps, single/two-column cards), and the forced line breaks
-are disabled so text reflows naturally.
+Header → Hero → Visa Services → Why British V → Eligibility Assessment → How It Works →
+What Our Service Includes → Common Mistakes & Resources → About → FAQ → Final CTA →
+Disclaimer → Footer.
 
-## Assets
+### Eligibility funnel
 
-All artwork comes from the Figma file itself:
+`#eligibility` is the lead-generation engine: four short steps with a progress bar,
+inline validation and error states, a conditional follow-up question, a consent
+checkbox linked to the privacy policy, and a result screen that states an *initial
+assessment* only — no approval percentage and no statement that the visitor qualifies.
 
-- **Photography & textures** — statue, photo collage, aircraft, globe, avatar, logo,
-  Union Jack, Big Ben line art, background textures. Exported from the source file
-  and re-encoded to WebP; the whole image payload is ~1 MB.
-- **Section backgrounds** — the hero / trust / footer glows are the artboard's own
-  blurred-ellipse stacks, rasterised straight from the design rather than
-  re-approximated in CSS.
-- **Icons** — the 28 vectors (six service icons, floating-card icons, dashed flight
-  paths and planes, slider arrows, stars, social and contact icons, Visa and PCI DSS
-  badges) are the original Figma paths, extracted as standalone SVG.
+Conversion events are pushed to `window.dataLayer` and dispatched as DOM events
+(`bv:eligibility_start`, `bv:eligibility_step_complete`, `bv:lead_submit`,
+`bv:whatsapp_click`, `bv:service_card`, and the `data-ev` value on every CTA), so a tag
+manager can be dropped in without touching the markup.
+
+> **No backend is attached yet.** On submit the answers are handed to the team through
+> the visitor's own mail client. Replace that block in `assets/js/main.js` with a POST to
+> the CRM endpoint once one exists.
+
+## Outstanding — needs the business, not the code
+
+- **Regulatory position.** The legal entity, operating location, whether the service
+  includes personalised immigration advice, who performs it, and the relevant
+  regulator/authorisation. `legal.html` marks every such gap with a `to confirm` tag and
+  carries a pre-publish callout; the page is `noindex` until they are filled in.
+- **Legal pages.** Privacy retention periods, processors, liability, complaints,
+  governing law, pricing and cancellation terms.
+- **Team and company information**, and **genuine, authorised client reviews** — the
+  reviews section is deliberately absent rather than filled with invented content.
+- **Contact details.** The phone number carried over from the design is a US number;
+  confirm it is the right one to publish for a UK visa service.
+
+## Structure
 
 ```
-index.html
+index.html      homepage
+legal.html      disclaimer, privacy, cookies, terms, cancellation & refund
 assets/
   css/styles.css
   js/main.js
-  img/     photography, textures, section backgrounds  (WebP)
-  icons/   28 vectors lifted from the artboard         (SVG)
+  img/          photography and section backgrounds (WebP)
+  icons/        vectors lifted from the original artboard (SVG)
 ```
 
 ## Running locally
@@ -54,30 +75,21 @@ assets/
 npx serve .
 ```
 
-Or open `index.html` directly.
-
-## Notes on the source design
-
-Two things in the artboard look unintentional and were reproduced as-is:
-
-- Card 01's title is regular weight while cards 02–06 are bold.
-- In the footer, the "Legal" column sits ~17 px higher than "Immigration to Uk".
-
-Say the word and either can be normalised.
-
 ---
 
 ## عربي
 
-تنفيذ مطابق 1:1 للوحة Figma «Option 2» بمقاس 1440 × 4504 لعلامة **British V**
-للاستشارات في هجرة المملكة المتحدة.
+موقع **British V** — خدمات دعم طلبات التأشيرة البريطانية.
 
-موقع ثابت بلا اعتماديات ولا خطوة بناء. كل الأرقام في ملف الأنماط مقروءة من ملف
-Figma مباشرة: الخطوط ومقاساتها وأوزانها، الألوان، المسافات، وأنصاف الأقطار — حتى
-مواضع كسر الأسطر داخل الفقرات مطابقة للتصميم.
+أُعيد بناء الموقع وفق **مواصفات إعادة التصميم والتحويل** (أغسطس 2026): إعادة تموضع العلامة
+من «الهجرة إلى بريطانيا» إلى «دعم طلبات التأشيرة»، وإزالة كل الادعاءات غير الموثقة
+(نِسَب النجاح، أعداد الحالات، سنوات الخبرة)، وإزالة صورة الملكة والعناصر ذات الطابع الرسمي،
+وتبسيط الشعار إلى شعار كتابي، وإصلاح أخطاء الفوتر ونصوصه المؤقتة.
 
-كل الصور والأيقونات مستخرجة من ملف التصميم نفسه: الصور بصيغة WebP، والأيقونات
-الـ 28 كمسارات SVG أصلية، وخلفيات الأقسام مأخوذة من طبقات التوهج في التصميم.
+مسار فحص الأهلية هو محرك جمع العملاء: أربع خطوات قصيرة مع شريط تقدم، وتحقق فوري ورسائل خطأ
+واضحة، وسؤال شرطي، ومربع موافقة مربوط بسياسة الخصوصية، وشاشة نتيجة تقول «تقييم أولي» فقط —
+بلا نسبة موافقة وبلا تأكيد أن مقدم الطلب «مؤهل».
 
-الصفحة مطابقة تمامًا عند عرض 1440px، وتتقلّص بالتناسب تحت ذلك، وتتحوّل إلى تخطيط
-متجاوب مكتوب يدويًا تحت 1024px.
+**ما زال مطلوبًا من الشركة** (وليس من الكود): تأكيد الوضع التنظيمي والكيان القانوني، واستكمال
+الصفحات القانونية، وإضافة معلومات حقيقية عن الفريق، وتقييمات عملاء حقيقية ومصرح بنشرها،
+وتأكيد رقم الهاتف. كل فجوة من هذه مُعلَّمة داخل `legal.html`.

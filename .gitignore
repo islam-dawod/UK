@@ -11,3 +11,6 @@ desktop.ini
 # Node (only if tooling is added later)
 node_modules/
 npm-debug.log*
+
+# working document, not part of the site
+edit.docx
