@@ -107,8 +107,8 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
 .hero{
   height:calc(932 * var(--u));
   color:#fff;
-  background:url("../img/bg-hero.webp") top center no-repeat #10101B;
-  background-size:calc(1440 * var(--u)) 100%;
+  background:url("../img/bg-hero-wide.webp") top center no-repeat #10111A;
+  background-size:auto 100%;
 }
 
 /* --- nav: 1440 × 68 at y18, logo 136×44 at (100,27), links at (430,50) --- */
@@ -324,8 +324,8 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
 .trust{
   height:calc(694 * var(--u));
   color:#fff;
-  background:url("../img/bg-trust.webp") top center no-repeat #20235A;
-  background-size:calc(1440 * var(--u)) 100%;
+  background:url("../img/bg-trust-wide.webp") top center no-repeat #21235B;
+  background-size:auto 100%;
 }
 .trust__inner{ position:absolute; inset:0; }
 
@@ -658,8 +658,8 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
 .footer{
   height:calc(598 * var(--u));
   color:#fff;
-  background:url("../img/bg-footer.webp") top center no-repeat var(--navy);
-  background-size:calc(1440 * var(--u)) 100%;
+  background:url("../img/bg-footer-wide.webp") top center no-repeat #202258;
+  background-size:auto 100%;
 }
 
 .footer__cols{ position:absolute; inset:0; }
@@ -795,7 +795,7 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
   .wrap,.hero__copy,.trust__inner,.trust__copy,.steps,.cards,.slider,
   .footer__cols,.contact{ position:static; }
 
-  .hero{ padding:0 0 56px; background:url("../img/bg-hero.webp") center bottom / cover no-repeat, var(--navy-ink); }
+  .hero{ padding:0 0 56px; background:url("../img/bg-hero-wide.webp") center bottom / cover no-repeat, var(--navy-ink); }
 
   .nav{
     position:relative; z-index:20;
@@ -905,7 +905,7 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
 
   .footer{
     padding:96px 20px 0;
-    background:url("../img/bg-footer.webp") center bottom / cover no-repeat, var(--navy);
+    background:url("../img/bg-footer-wide.webp") center bottom / cover no-repeat, var(--navy);
   }
   .footer__cols{ position:relative; z-index:2; display:grid; gap:32px; }
   .footer__logo{ width:136px; height:auto; margin-bottom:18px; }
